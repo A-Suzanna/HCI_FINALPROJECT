@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StudySpace</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%236366f1'/><path d='M7 10h7.5a3 3 0 0 1 3 3v11a2.5 2.5 0 0 0-2.5-2.5H7zM25 10h-7.5a3 3 0 0 0-3 3v11a2.5 2.5 0 0 1 2.5-2.5H25z' fill='%23fff'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="topbar">
+  <a class="brand" href="#home" id="brandLink">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs>
+      <rect width="32" height="32" rx="9" fill="url(#lg)"/>
+      <path d="M7 10h7.5a3 3 0 0 1 3 3v11a2.5 2.5 0 0 0-2.5-2.5H7zM25 10h-7.5a3 3 0 0 0-3 3v11a2.5 2.5 0 0 1 2.5-2.5H25z" fill="#fff"/>
+    </svg>
+    <span>StudySpace</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#home" data-nav="home" class="active">Home</a>
+    <a href="#book" data-nav="book">Book a Spot</a>
+    <a href="#mine" data-nav="mine">My Bookings<span class="badge hidden" id="navBadge"></span></a>
+  </nav>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark mode"></button>
+</header>
+
+<main class="app">
+
+  <!-- HOME -->
+  <section id="home" class="screen active">
+    <div class="banner hidden" id="homeBanner">
+      <div><b>You have an active reservation</b><div id="bannerText" class="muted"></div></div>
+      <button class="btn" type="button" data-nav="mine">View</button>
+    </div>
+
+    <div class="card hero">
+      <img class="hero-img" src="assets/library.jpg" alt="Shelves of books in a library">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="pill">Campus study-space finder</span>
+        <h1>Find Your Perfect Study Spot.</h1>
+        <p class="lede">Pick a location, choose your seat and reserve it before you arrive.</p>
+        <div class="btn-row">
+          <button class="btn btn-lg" id="startBtn" type="button">Book a Spot <span aria-hidden="true">&rarr;</span></button>
+          <button class="btn btn-lg ghost-light" type="button" data-nav="book">Browse locations</button>
+        </div>
+        <div class="facts"><span>3 study locations</span><span>Single and group study</span><span>20-minute check-in</span></div>
+      </div>
+    </div>
+
+    <div class="card benefits">
+      <div class="benefit">
+        <span class="benefit-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div><b>Save time</b><p>Find available seats without walking around campus.</p></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></span>
+        <div><b>Choose your preference</b><p>Find spaces with plugs, windows or quiet areas.</p></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>
+        <div><b>Reserve with ease</b><p>Hold your seat for 20 minutes while you check in, or step away for a short break.</p></div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Study locations</h2>
+    <div class="loc-icons" id="homeLocs"></div>
+  </section>
+
+  <!-- BOOK: 5-step flow -->
+  <section id="book" class="screen">
+    <div class="book-head">
+      <button class="icon-btn" id="backStep" type="button" aria-label="Back">&larr;</button>
+      <div>
+        <h1 class="page-title">Book Your Study Spot</h1>
+        <p class="muted page-sub" id="stepSub"></p>
+      </div>
+    </div>
+
+    <ol class="stepper" id="stepper">
+      <li data-step="1"><span>1</span>Study type</li>
+      <li data-step="2"><span>2</span>Location</li>
+      <li data-step="3"><span>3</span>Seat</li>
+      <li data-step="4"><span>4</span>Details</li>
+      <li data-step="5"><span>5</span>Confirmed</li>
+    </ol>
+
+    <!-- Step 1 -->
+    <div class="step" id="step1">
+      <div class="type-grid">
+        <button class="type-card" type="button" data-type="single">
+          <span class="benefit-ico big"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+          <h2>Single study</h2>
+          <p class="muted">One seat just for you. Focus on your own work, assignments or revision.</p>
+          <span class="type-foot">2 locations <span class="arrow">Choose &rarr;</span></span>
+        </button>
+        <button class="type-card" type="button" data-type="group">
+          <span class="benefit-ico big"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.5a5 5 0 0 1 6.5 5.5"/></svg></span>
+          <h2>Group study</h2>
+          <p class="muted">Group tables and meeting rooms for teams. Work on projects and discuss together.</p>
+          <span class="type-foot">3 locations <span class="arrow">Choose &rarr;</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step hidden" id="step2">
+      <div class="locs" id="locations"></div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step hidden" id="step3">
+      <div class="card booking-bar">
+        <div>
+          <label class="field-label" for="startTime">Start time</label>
+          <input type="time" id="startTime" class="time-input" step="300">
+          <div class="quick">
+            <button type="button" class="chip" data-quick="now">Now</button>
+            <button type="button" class="chip" data-quick="30">In 30 min</button>
+          </div>
+        </div>
+        <div>
+          <span class="field-label">Duration</span>
+          <div class="seg" role="group" aria-label="Duration">
+            <button type="button" data-dur="30">30 min</button>
+            <button type="button" data-dur="60" class="active">1 hour</button>
+            <button type="button" data-dur="120">2 hours</button>
+            <button type="button" data-dur="180">3 hours</button>
+          </div>
+        </div>
+        <div id="sizeWrap" class="hidden">
+          <label class="field-label" for="groupSize">Group size</label>
+          <select id="groupSize" class="time-input">
+            <option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="field-label">Filters</span>
+        <div class="chips-f">
+          <button type="button" class="chip-f" data-filter="power">Power plugs</button>
+          <button type="button" class="chip-f" data-filter="window">Near a window</button>
+          <button type="button" class="chip-f" data-filter="quiet">Quiet</button>
+          <button type="button" class="link" id="clearFilters">Clear filters</button>
+        </div>
+      </div>
+
+      <div class="layout">
+        <div class="card">
+          <div class="map-head">
+            <h2 id="zoneTitle">Seats</h2>
+            <p id="count" class="muted"></p>
+          </div>
+          <div class="grid" id="grid"></div>
+          <div class="empty hidden" id="empty">
+            <p>No seats match all your filters for this time.</p>
+            <button class="btn" id="emptyClear" type="button">Clear filters</button>
+          </div>
+          <div class="legend" id="legend"></div>
+        </div>
+        <aside class="card sel-panel">
+          <h2>Selected seat</h2>
+          <div id="selBody"></div>
+          <button class="btn btn-wide" id="toDetails" type="button" disabled>Choose a seat to continue</button>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step hidden" id="step4">
+      <div class="card">
+        <h2>Reservation summary</h2>
+        <p id="pickSummary" class="muted"></p>
+        <p class="hold-note">Seat held for <b id="holdTimer">20:00</b>. Finish before the timer ends.</p>
+      </div>
+      <div class="card">
+        <h2>Your details</h2>
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="name">Full name</label>
+            <input type="text" id="name" class="text-input" autocomplete="name" placeholder="Letters only" aria-describedby="nameErr">
+            <p class="error" id="nameErr"></p>
+          </div>
+          <div>
+            <label class="field-label" for="sid">Student ID</label>
+            <input type="text" id="sid" class="text-input" inputmode="numeric" autocomplete="off" placeholder="10 digits" aria-describedby="sidErr">
+            <p class="error" id="sidErr"></p>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="confirmBtn" type="button">Confirm reservation</button>
+          <button class="link muted" type="button" data-goto="3">Choose another seat</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step hidden" id="step5">
+      <div class="card confirmed">
+        <div class="success-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg></div>
+        <h2 class="center-h">Reservation confirmed</h2>
+        <p class="muted center">Show this at the study area if staff ask. Check in before the timer ends.</p>
+        <div class="booking-head"><span>Booking details</span><span class="id" id="bookingId"></span></div>
+        <div class="ring-row">
+          <div class="ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-bg" cx="60" cy="60" r="54"/><circle class="ring-fg" id="ringFg" cx="60" cy="60" r="54"/></svg>
+            <div class="ring-text"><b id="checkTime">20:00</b><small id="checkLabel">left to check in</small></div>
+          </div>
+          <dl class="details" id="details"></dl>
+        </div>
+        <div class="btn-row" id="checkActions"></div>
+      </div>
+      <div class="btn-row center">
+        <button class="btn ghost" type="button" data-nav="mine">Go to My Bookings</button>
+        <button class="btn ghost" type="button" data-nav="home">Back to home</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MY BOOKINGS -->
+  <section id="mine" class="screen">
+    <h1 class="page-title">My Bookings</h1>
+    <div class="card hidden" id="mineCard"></div>
+    <div class="card" id="mineEmpty">
+      <p class="muted">You have no active booking.</p>
+      <button class="btn" type="button" data-nav="book">Book a Spot</button>
+    </div>
+    <div class="card">
+      <div class="history-head"><h2>History</h2><button class="link" id="clearHistory" type="button">Clear history</button></div>
+      <div id="history"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>StudySpace is a student HCI project prototype. Seat availability is simulated sample data, and bookings are saved only in your browser. It does not connect to real university systems or verify student IDs.</p>
+  <button class="link" id="resetDemo" type="button">Reset demo data</button>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <p id="modalText"></p>
+    <div class="btn-row center">
+      <button class="link muted hidden" id="modalCancel" type="button"></button>
+      <button class="btn" id="modalOk" type="button">OK</button>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
